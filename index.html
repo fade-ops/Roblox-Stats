@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b13" />
+  <title>RBLX Stats — Roblox Profile & Game Stats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/extra.css" />
+</head>
+<body data-tab="home">
+  <canvas id="fx"></canvas>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <nav class="nav">
+      <a class="brand" href="#home"><span class="brand-mark">R</span><span>RBLX<span class="brand-muted">STATS</span></span></a>
+      <div class="tabs">
+        <button data-t="home" class="on">Home</button><button data-t="games">Games</button><button data-t="players">Players</button>
+      </div>
+      <span class="nav-pill"><i></i> LIVE</span>
+    </nav>
+
+    <!-- HOME -->
+    <section data-panel="home">
+      <div class="hero home-hero">
+        <div class="eyebrow"><span class="spark">✦</span> LIVE ROBLOX DASHBOARD</div>
+        <h1>Roblox, right now:<br><span id="typed">live players</span><b class="caret">|</b></h1>
+        <p class="subtitle">Watch what the platform is playing, open any game for its stats, and audit any player's followers and friends.</p>
+        <div class="cta-row"><button class="cta" data-go="games">Browse games</button><button class="cta ghost" data-go="players">Look up a player</button></div>
+      </div>
+      <div class="marquee"><div id="marq" class="marq-track"></div></div>
+      <div class="stats-grid live-grid">
+        <article class="stat-card"><div class="stat-icon green">●</div><div class="stat-label">PLAYING NOW</div><div id="kPlay" class="stat-value">—</div><div id="kPlayD" class="stat-note">across the top 24 games</div></article>
+        <article class="stat-card"><div class="stat-icon purple">♛</div><div class="stat-label">#1 GAME</div><div id="kTop" class="stat-value small">—</div><div id="kTopD" class="stat-note">—</div></article>
+        <article class="stat-card"><div class="stat-icon blue">◎</div><div class="stat-label">TOTAL VISITS</div><div id="kVis" class="stat-value">—</div><div class="stat-note">top 24 combined</div></article>
+        <article class="stat-card"><div class="stat-icon pink">♥</div><div class="stat-label">AVG APPROVAL</div><div id="kRate" class="stat-value">—</div><div class="stat-note">likes vs dislikes</div></article>
+      </div>
+      <article class="profile-card trend">
+        <div class="section-top"><div><div class="section-kicker">PLAYER TREND</div><h2>Players in top games</h2></div><span id="trendInfo" class="subtle">Collecting data…</span></div>
+        <svg id="trend" viewBox="0 0 600 120" preserveAspectRatio="none"></svg>
+        <p class="fine">Roblox has no public history API, so this chart is built from snapshots your browser saves each time you open the site. The "vs last week" figure appears once you have a week of snapshots.</p>
+      </article>
+      <div class="section-top games-heading"><div><div class="section-kicker">TRENDING</div><h2>Top games right now</h2></div><button class="linkbtn" data-go="games">See all ↗</button></div>
+      <div id="homeGames" class="games-grid"></div>
+    </section>
+
+    <!-- GAMES -->
+    <section data-panel="games">
+      <div class="hero compact">
+        <div class="eyebrow"><span class="spark">✦</span> GAME EXPLORER</div>
+        <h1>Find any game.<br><span>Watch it live.</span></h1>
+        <form id="gameForm" class="searchbar">
+          <span class="search-icon">⌕</span>
+          <input id="gameInput" autocomplete="off" placeholder="Game name, place ID or universe ID..." aria-label="Search games" />
+          <button type="submit"><span>Search</span><b>↗</b></button>
+        </form>
+        <div class="search-hint">Click any game for live players, votes and history</div>
+      </div>
+      <div class="section-top"><div><div class="section-kicker" id="gKicker">TRENDING</div><h2 id="gTitle">Top games</h2></div><button id="gReset" class="linkbtn hidden">← Back to top games</button></div>
+      <div id="gamesGrid" class="games-grid"></div>
+    </section>
+
+    <!-- PLAYERS -->
+    <div data-panel="players">
+    <section class="hero">
+      <div class="eyebrow"><span class="spark">✦</span> THE ROBLOX PLAYER DATABASE</div>
+      <h1>Know the player.<br><span>See the stats.</span></h1>
+      <p class="subtitle">Look up any public Roblox profile, then audit their followers for bots and browse their friends.</p>
+      <form id="searchForm" class="searchbar">
+        <span class="search-icon">⌕</span>
+        <input id="usernameInput" autocomplete="off" placeholder="Enter a Roblox username or user ID..." aria-label="Roblox username or user ID" />
+        <button id="searchButton" type="submit"><span>Search</span><b>↗</b></button>
+      </form>
+      <div class="search-hint">Search by username or numeric user ID <span>•</span> No login required</div>
+      <div id="recent" class="chips"></div>
+    </section>
+
+    <section id="message" class="message hidden" role="status"></section>
+    <section id="results" class="results hidden">
+      <div class="section-top"><div><div class="section-kicker">PLAYER OVERVIEW</div><h2>Profile details</h2></div><a id="profileLink" class="profile-link" target="_blank" rel="noopener">View on Roblox ↗</a></div>
+      <article class="profile-card">
+        <div class="profile-main">
+          <div class="avatar-wrap"><img id="avatar" alt="Roblox avatar" /><span class="avatar-glow"></span></div>
+          <div class="identity"><div class="name-row"><h3 id="displayName">—</h3><span id="verified" class="verified hidden" title="Roblox verified">✓</span></div><div id="handle" class="handle">@username</div><div id="userId" class="user-id">USER ID: —</div></div>
+          <div id="bannedBadge" class="status-badge hidden">BANNED</div>
+        </div>
+        <div class="bio-wrap"><div class="bio-label">ABOUT</div><p id="description">No description provided.</p></div>
+        <div class="profile-foot"><span>Joined <strong id="joined">—</strong></span><span id="createdAgo"></span></div>
+      </article>
+
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">♧</div><div class="stat-label">FRIENDS</div><div id="friends" class="stat-value">—</div><div class="stat-note">Public friend count</div></article>
+        <article class="stat-card"><div class="stat-icon blue">♙</div><div class="stat-label">FOLLOWERS</div><div id="followers" class="stat-value">—</div><div class="stat-note">People following</div></article>
+        <article class="stat-card"><div class="stat-icon pink">↗</div><div class="stat-label">FOLLOWING</div><div id="following" class="stat-value">—</div><div class="stat-note">People followed</div></article>
+        <article class="stat-card"><div class="stat-icon green">◷</div><div class="stat-label">ACCOUNT AGE</div><div id="age" class="stat-value">—</div><div class="stat-note">Since account creation</div></article>
+      </div>
+
+      <div class="actions">
+        <button id="auditBtn" class="cta">Run follower bot check</button>
+        <button id="friendsBtn" class="cta ghost">View friends</button>
+      </div>
+      <div id="social"></div>
+
+      <div class="section-top games-heading"><div><div class="section-kicker">PUBLIC CREATIONS</div><h2>Experiences</h2></div><span class="subtle" id="gameCount"></span></div>
+      <div id="games" class="games-grid"></div>
+    </section>
+    </div>
+
+    <footer><span class="brand small"><span class="brand-mark">R</span> RBLX<span class="brand-muted">STATS</span></span><span>Not affiliated with Roblox Corporation.</span><span>Data from public Roblox endpoints.</span></footer>
+  </main>
+
+  <div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+  <script src="/extra.js"></script>
+</body>
+</html>
