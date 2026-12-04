@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b13" />
+  <title>RBLX Stats — Roblox Profile Lookup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <nav class="nav">
+      <a class="brand" href="/"><span class="brand-mark">R</span><span>RBLX<span class="brand-muted">STATS</span></span></a>
+      <span class="nav-pill"><i></i> ROBLOX PROFILE LOOKUP</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="spark">✦</span> THE ROBLOX PLAYER DATABASE</div>
+      <h1>Know the player.<br><span>See the stats.</span></h1>
+      <p class="subtitle">Look up any public Roblox profile and explore their account details, social stats and creations.</p>
+      <form id="searchForm" class="searchbar">
+        <span class="search-icon">⌕</span>
+        <input id="usernameInput" autocomplete="off" placeholder="Enter a Roblox username or user ID..." aria-label="Roblox username or user ID" />
+        <button id="searchButton" type="submit"><span>Search</span><b>↗</b></button>
+      </form>
+      <div class="search-hint">Search by username or numeric user ID <span>•</span> No login required</div>
+    </section>
+
+    <section id="message" class="message hidden" role="status"></section>
+    <section id="results" class="results hidden">
+      <div class="section-top"><div><div class="section-kicker">PLAYER OVERVIEW</div><h2>Profile details</h2></div><a id="profileLink" class="profile-link" target="_blank" rel="noopener">View on Roblox ↗</a></div>
+      <article class="profile-card">
+        <div class="profile-main">
+          <div class="avatar-wrap"><img id="avatar" alt="Roblox avatar" /><span class="avatar-glow"></span></div>
+          <div class="identity"><div class="name-row"><h3 id="displayName">—</h3><span id="verified" class="verified hidden" title="Roblox verified">✓</span></div><div id="handle" class="handle">@username</div><div id="userId" class="user-id">USER ID: —</div></div>
+          <div id="bannedBadge" class="status-badge hidden">BANNED</div>
+        </div>
+        <div class="bio-wrap"><div class="bio-label">ABOUT</div><p id="description">No description provided.</p></div>
+        <div class="profile-foot"><span>Joined <strong id="joined">—</strong></span><span id="createdAgo"></span></div>
+      </article>
+
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">♧</div><div class="stat-label">FRIENDS</div><div id="friends" class="stat-value">—</div><div class="stat-note">Public friend count</div></article>
+        <article class="stat-card"><div class="stat-icon blue">♙</div><div class="stat-label">FOLLOWERS</div><div id="followers" class="stat-value">—</div><div class="stat-note">People following</div></article>
+        <article class="stat-card"><div class="stat-icon pink">↗</div><div class="stat-label">FOLLOWING</div><div id="following" class="stat-value">—</div><div class="stat-note">People followed</div></article>
+        <article class="stat-card"><div class="stat-icon green">◷</div><div class="stat-label">ACCOUNT AGE</div><div id="age" class="stat-value">—</div><div class="stat-note">Since account creation</div></article>
+      </div>
+
+      <div class="section-top games-heading"><div><div class="section-kicker">PUBLIC CREATIONS</div><h2>Experiences</h2></div><span class="subtle" id="gameCount"></span></div>
+      <div id="games" class="games-grid"></div>
+    </section>
+
+    <footer><span class="brand small"><span class="brand-mark">R</span> RBLX<span class="brand-muted">STATS</span></span><span>Not affiliated with Roblox Corporation.</span><span>Data from public Roblox endpoints.</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
